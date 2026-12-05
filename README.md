@@ -2,10 +2,26 @@
 
 Fleet charging operations and energy intelligence platform.
 
-FleetCharge coordinates electric fleet depots, chargers, vehicles, charging sessions, energy costs and operational availability. It gives fleet operators a shared view of charging readiness, utilization and energy spend.
+FleetCharge coordinates electric fleet depots, chargers, vehicles, charging sessions, energy costs and operational availability.
+
+## Technology
+- React, TypeScript and Vite
+- Node.js, Express and TypeScript
+- MongoDB and Mongoose
+- Zod, Pino, Helmet and explicit CORS
+- Vitest and Supertest
+- Docker Compose and GitHub Actions
+
+## Getting started
+1. Copy `.env.example` to `.env`.
+2. Start MongoDB locally or run `docker compose up --build`.
+3. Run `npm install`.
+4. Run `npm run dev`.
+
+API liveness: `GET /api/health/live`; readiness: `GET /api/health/ready`.
 
 ## Milestones
-- **M1 — Engineering foundation:** React + TypeScript + Vite, Express + TypeScript, MongoDB/Mongoose, validated configuration, security baseline, tests, Docker and CI.
-- **M2 — Fleet charging operations:** tenant-aware depots, charger and vehicle registry, charging sessions, connector status, energy/cost records, operational alerts and utilization dashboard.
+- **M1 — Engineering foundation:** monorepo, secure API baseline, frontend shell, tests, Docker and CI.
+- **M2 — Fleet charging operations:** depots, chargers, vehicles, sessions, energy/cost records and operational alerts.
 
-This system records charging operations; it does not control physical chargers or issue remote start/stop commands in the initial milestones.
+This system records charging operations; it does not remotely control physical chargers in the initial milestones.

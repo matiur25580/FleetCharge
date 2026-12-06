@@ -80,4 +80,5 @@ router.get("/analytics/overview",wrap(async(req:AuthRequest,res)=>{
  const completedSessions=currencyTotals.reduce((sum:number,row:any)=>sum+row.sessions,0),totalEnergyKwh=Math.round(currencyTotals.reduce((sum:number,row:any)=>sum+row.energyKwh,0)*100)/100;
  return res.json({period:{from,to},summary:{completedSessions,totalEnergyKwh,averageEnergyPerSession:completedSessions?Math.round(totalEnergyKwh/completedSessions*100)/100:0,failedSessions,overdueScheduledSessions},dailyEnergy:dailyEnergy.map((r:any)=>({date:r._id,sessions:r.sessions,energyKwh:Math.round(r.energyKwh*100)/100})),costByCurrency:currencyTotals.map((r:any)=>({currency:r._id,sessions:r.sessions,energyKwh:Math.round(r.energyKwh*100)/100,costMinor:r.costMinor})),chargerUtilization,chargerStatuses:chargerStatuses.map((r:any)=>({status:r._id,count:r.count})),vehicleStatuses:vehicleStatuses.map((r:any)=>({status:r._id,count:r.count})),openAlertsBySeverity:alertSeverities.map((r:any)=>({severity:r._id,count:r.count}))});
 }));
-\nexport const fleetRouter=router;
+
+export const fleetRouter=router;

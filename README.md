@@ -25,3 +25,5 @@ API liveness: `GET /api/health/live`; readiness: `GET /api/health/ready`.
 - **M2 — Fleet charging operations:** depots, chargers, vehicles, sessions, energy/cost records and operational alerts.
 
 This system records charging operations; it does not remotely control physical chargers in the initial milestones.
+
+- **M4 — Charger maintenance assurance:** tenant-scoped preventive maintenance and inspection work orders, due-date tracking, technician assignment, status transitions, completion notes, parts-cost records and charger maintenance status coordination.

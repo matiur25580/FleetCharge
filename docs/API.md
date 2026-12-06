@@ -33,3 +33,10 @@ Tenant identity is derived from active membership, never from a client-supplied 
 - Reporting defaults to the last 30 days and accepts a maximum 90-day range.
 - Costs remain grouped by currency; no implicit FX conversion or cross-currency sum is performed.
 - Charger utilization is calculated from completed-session occupied minutes over the selected reporting period.
+
+## Charger maintenance assurance (Milestone 4)
+- `GET /maintenance?status=&chargerId=&page=&limit=` — tenant-scoped maintenance work orders with scheduled, in-progress, completed, overdue and due-within-seven-days counts.
+- `POST /maintenance` — schedule a preventive, inspection, repair or calibration work order with depot, charger, unique workspace work-order code, technician/team, priority, due date, description and ISO currency.
+- `PATCH /maintenance/:id/status` — scheduled → in_progress → completed, with cancellation permitted from scheduled or in_progress. Completion/cancellation requires notes; parts cost is recorded in integer minor units.
+- Starting a work order moves an eligible charger to maintenance; completing or cancelling an in-progress work order returns it to available. Charging chargers cannot be scheduled, and charger state conflicts prevent starting a work order.
+- Work orders are scoped to the authenticated organization and creation/status changes are audit logged. This records maintenance planning and outcomes; it does not issue physical charger commands or certify equipment safety.

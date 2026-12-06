@@ -27,7 +27,8 @@ All endpoints are prefixed with `/api`. Except authentication routes, requests r
 ## Security and scope
 Tenant identity is derived from active membership, never from a client-supplied organization ID. Depot, charger and vehicle references are validated within the authenticated workspace. Meter readings are operator-entered records and must retain their source context. No OCPP integration, utility tariff API, remote start/stop command or infrastructure optimization action is implemented.
 
-\n## Energy intelligence (Milestone 3)
+
+## Energy intelligence (Milestone 3)
 - `GET /analytics/overview?from=&to=` — tenant-scoped daily energy delivery, completed-session totals, average session energy, cost by ISO currency, charger utilization, charger/vehicle status and open-alert severity.
 - Reporting defaults to the last 30 days and accepts a maximum 90-day range.
 - Costs remain grouped by currency; no implicit FX conversion or cross-currency sum is performed.

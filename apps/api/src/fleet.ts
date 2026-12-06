@@ -29,6 +29,10 @@ const sessionSchema=z.object({depotId:z.string().regex(/^[a-f\d]{24}$/i),charger
 const meterSchema=z.object({startSoc:z.number().min(0).max(100),endSoc:z.number().min(0).max(100),energyKwh:z.number().positive().max(1000),costMinor:z.number().int().min(0).max(1000000000),meterSource:z.string().trim().min(2).max(120).default("manual_operator_entry"),notes:z.string().max(1000).default("")});
 const alertSchema=z.object({entityType:z.enum(["charger","vehicle","session","depot"]),entityId:z.string().min(1).max(100),depotId:z.string().regex(/^[a-f\d]{24}$/i).optional(),severity:z.enum(["critical","high","medium","low"]),code:z.string().trim().min(2).max(80),message:z.string().trim().min(3).max(500)});
 const idSchema=z.string().regex(/^[a-f\d]{24}$/i);
+
+const maintenanceSchema=z.object({depotId:idSchema,chargerId:idSchema,workOrderCode:z.string().trim().min(3).max(40),title:z.string().trim().min(3).max(180),maintenanceType:z.enum(["preventive","inspection","repair","calibration"]),priority:z.enum(["low","medium","high","critical"]).default("medium"),assignedTo:z.string().trim().min(2).max(160),description:z.string().trim().min(10).max(2000),dueAt:z.coerce.date(),currency:z.string().regex(/^[A-Z]{3}$/).default("INR")});
+const maintenanceCompletionSchema=z.object({status:z.enum(["completed","cancelled"]),completionNotes:z.string().trim().min(5).max(2000),partsCostMinor:z.number().int().min(0).max(1000000000).default(0)});
+export function canTransitionMaintenance(from:string,to:string){return (from==="scheduled"&&(to==="in_progress"||to==="cancelled"))||(from==="in_progress"&&(to==="completed"||to==="cancelled"));}
 function digest(v:string){return createHash("sha256").update(v).digest("hex");}
 async function hashPassword(v:string){const salt=randomBytes(16).toString("hex");const key=await scrypt(v,salt,64) as Buffer;return salt+":"+key.toString("hex");}
 async function verifyPassword(v:string,stored:string){const [salt,key]=stored.split(":");if(!salt||!key)return false;const derived=await scrypt(v,salt,64) as Buffer;const expected=Buffer.from(key,"hex");return expected.length===derived.length&&timingSafeEqual(expected,derived);}

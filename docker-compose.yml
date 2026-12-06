@@ -1,0 +1,30 @@
+services:
+ mongo:
+  image: mongo:7
+  restart: unless-stopped
+  volumes:
+   - fleetcharge-mongo:/data/db
+ api:
+  build:
+   context: .
+   dockerfile: apps/api/Dockerfile
+  environment:
+   NODE_ENV: production
+   API_PORT: 4000
+   WEB_ORIGIN: http://localhost:8080
+   MONGODB_URI: mongodb://mongo:27017/fleetcharge
+   LOG_LEVEL: info
+  ports:
+   - "4000:4000"
+  depends_on:
+   - mongo
+ web:
+  build:
+   context: .
+   dockerfile: apps/web/Dockerfile
+  ports:
+   - "8080:80"
+  depends_on:
+   - api
+volumes:
+ fleetcharge-mongo:

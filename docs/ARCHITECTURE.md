@@ -28,3 +28,9 @@ Tenant-scoped depots, charging stations, connector inventory, fleet vehicles, ch
 - `/api/dashboard`: depot, charger, vehicle, session and energy summary. Cost totals are grouped by ISO currency code rather than combined across currencies.
 
 Tenant scope is derived from active membership. Depot/charger/vehicle references are checked within the organization before scheduling a session. Session state transitions are constrained. This milestone records operator-entered meter data; it does not integrate OCPP/provider APIs or remotely control charger hardware.
+
+## Milestone 5 — depot demand response planning
+- A deterministic 15-minute allocator prioritizes critical/high/medium/low energy demand while respecting each selected charger's rated power and the depot site cap after baseline load.
+- Planning inputs are tenant-scoped active depot, available chargers and available vehicles. Duplicate chargers/vehicles are rejected; plans are immutable after creation except for the guarded draft/approved/cancelled status lifecycle.
+- The allocator reports any unallocated energy; the API rejects plans that cannot meet all requested energy within the 72-hour horizon.
+- Approval is a governance decision only. Plans do not reserve physical assets, create sessions, control chargers, or represent utility/grid operator dispatch.

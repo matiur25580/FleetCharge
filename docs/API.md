@@ -40,3 +40,10 @@ Tenant identity is derived from active membership, never from a client-supplied 
 - `PATCH /maintenance/:id/status` — scheduled → in_progress → completed, with cancellation permitted from scheduled or in_progress. Completion/cancellation requires notes; parts cost is recorded in integer minor units.
 - Starting a work order moves an eligible charger to maintenance; completing or cancelling an in-progress work order returns it to available. Charging chargers cannot be scheduled, and charger state conflicts prevent starting a work order.
 - Work orders are scoped to the authenticated organization and creation/status changes are audit logged. This records maintenance planning and outcomes; it does not issue physical charger commands or certify equipment safety.
+
+## Depot demand response planning (Milestone 5)
+- `GET /demand-response` — latest 50 tenant-scoped plans.
+- `POST /demand-response` — owner/admin/fleet-manager creates a plan using an active depot, available chargers, available vehicles, a 15-minute allocation grid, baseline load, site power cap and per-vehicle energy demand/priority. Planning horizon is capped at 72 hours and 30 vehicles per plan.
+- `PATCH /demand-response/:id/status` — owner/admin/fleet-manager approves or cancels a draft; approved plans may be cancelled, but terminal/cancelled plans cannot be reopened.
+- Capacity shortfalls return `422 INSUFFICIENT_CHARGING_CAPACITY` with unallocated kWh. Duplicate resources and tenant/depot mismatches are rejected.
+- Plans are advisory allocation proposals only. Approval does not reserve connectors, create charging sessions, change charger status, or issue OCPP/physical commands. Operators must reconcile approved proposals against live operations before dispatch.

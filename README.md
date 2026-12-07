@@ -27,3 +27,5 @@ API liveness: `GET /api/health/live`; readiness: `GET /api/health/ready`.
 This system records charging operations; it does not remotely control physical chargers in the initial milestones.
 
 - **M4 — Charger maintenance assurance:** tenant-scoped preventive maintenance and inspection work orders, due-date tracking, technician assignment, status transitions, completion notes, parts-cost records and charger maintenance status coordination.
+
+- **M5 — Depot demand response planning:** tenant-scoped, priority-aware charging allocation proposals constrained by charger ratings, baseline load and a site power cap, with review/approval and audit history. Plans are advisory and never dispatch hardware commands.

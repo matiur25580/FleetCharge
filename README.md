@@ -84,3 +84,8 @@ The 12 dashboard concepts below are arranged in a **single vertical column**. Al
 10. **Power-cap allocation review** — A concept view showing the workflow context, operational signals and review priorities for power-cap allocation review.
 11. **Depot performance comparison** — A concept view showing the workflow context, operational signals and review priorities for depot performance comparison.
 12. **Audit and operations reporting** — A concept view showing the workflow context, operational signals and review priorities for audit and operations reporting.
+
+
+## API and security references
+- [Current API reference](docs/API.md) — route contracts, roles, tenant boundaries and hardware-integration limits.
+- [Security test matrix](docs/security-test-matrix.md) — existing automated evidence and prioritized tenant-isolation/RBAC gaps.
